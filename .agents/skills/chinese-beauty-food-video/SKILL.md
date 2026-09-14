@@ -224,7 +224,7 @@ FINAL VIDEO
   - 37–45s：18～24 字（记忆金句与自信收尾，从容收尾）
 
 ### 8.2 台词注入与 Veo 原生音画一体生成
-完整第一人称台词 ➔ 纯中文提示词中注入直视镜头说话指令 ➔ 末尾注入专属母语发音约束段 ➔ Veo 原生音画一体直出（母语台词+精准唇动+环境拟音一站式生成） ➔ 剪映自动化排布字幕与成片。
+完整第一人称台词 ➔ 纯中文提示词中注入直视镜头说话指令 ➔ 末尾注入专属母语发音约束段 ➔ Veo 原生音画一体直出（母语台词+精准唇动+环境拟音一站式生成） ➔ 原生音画一体成片。
 
 ### 8.3 台词风格与去 AI 腔（有趣 + 有态度 + 接地气大白话）
 台词应像一个真的吃过、懂门道、有个性、表达风趣自然的真人食客，而不是广告播音腔或连珠炮 AI 金句：
@@ -333,7 +333,7 @@ Correct Mandarin lexical tones, tone changes, sentence rhythm, pauses, and empha
 
 ---
 
-## 13. Stage 9 & 10：Veo 原生音画一体直出与后期成片管线 (零外挂 lipsync)
+## 13. Stage 9 & 10：Veo 原生音画一体直出与成片管线 (零外挂 lipsync)
 
 > [!TIP]
 > **Veo 原生音画一体直出的底层实现：**
@@ -343,15 +343,14 @@ Correct Mandarin lexical tones, tone changes, sentence rhythm, pauses, and empha
 >    Correct Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech.
 >    ```
 > 3. **一站式直出**：Veo 直接生成标准母语普通话发音、地道语调重音、生动面部唇动以及现场市井环境拟音（铁板滋啦、灶台热汤、夜市人声），音画完美契合；
-> 4. **完全摒弃二次对口型**：彻底无需 Wav2Lip 或剪映「智能对口型」等任何外挂工具！
+> 4. **完全摒弃二次对口型**：彻底无需 Wav2Lip 等任何外挂工具！
 
 1. **视频主轨保留原生原声**：视频轨强制保留 Veo 原生音频（`volume=1.0`），包含清晰台词干音与市井环境声；
-2. **剪映自动化一键合流 (`export_to_jianying.py`)**：
-   - 自动生成 9:16 (1080x1920) 剪映 Pro 工程草稿；
-   - 自动化排布：将视频片段放入 `MainVideo` 轨（保留原生音画），大字字幕精准放入 `Subtitles` 轨；
-   - 无需进行任何二次配音或对口型操作，打开剪映即可直接预览完整音画；
+2. **多镜头平滑剪辑合流**：
+   - 裁切首尾静止死帧，镜头间采用 0.3s 平滑叠化过渡；
+   - 保留各镜头 Veo 原生音轨（母语对白与现场市井声）；
 3. **声音分层架构**：`Veo Native Speech & SFX (100%)` > `Background Music BGM (10~18%)`；
-4. **BGM 智能垫乐**：可根据需要在剪映背景音乐轨微垫一首国风轻音乐，绝不压过原生中文对白；
+4. **BGM 智能垫乐**：可根据需要微垫一首国风市井轻音乐，绝不压过原生中文对白；
 5. **精确字幕对齐**：大字字幕时间轴按分镜时序毫秒级对齐，居中靠底安全区，白字黑描边。
 
 ---
@@ -384,9 +383,6 @@ python3 .agents/skills/chinese-beauty-food-video/scripts/food_project_factory.py
 # 2. 调度 Chrome 控制器生成指定分镜视频 (例: Shot 1 黄金钩子)
 python3 .agents/skills/chinese-beauty-food-video/scripts/flow_cdp_controller.py --config examples/热干面_v2_45s.json --shot 1
 
-# 3. 剪映自动化一键导出 (生成 9:16 竖屏草稿，保留原生音画并精确对齐字幕)
-python3 .agents/skills/chinese-beauty-food-video/scripts/export_to_jianying.py --config examples/热干面_v2_45s.json
-
-# 4. 本地直接合成管线 (备选独立管线: 裁切死帧 + 平滑叠化 + 原生音画 + 垫乐BGM + 竖屏大字)
+# 3. 本地直接合成管线 (裁切死帧 + 平滑叠化 + 原生音画 + 垫乐BGM + 竖屏大字)
 python3 .agents/skills/chinese-beauty-food-video/scripts/assemble_food_video.py --config examples/热干面_v2_45s.json
 ```
