@@ -21,6 +21,11 @@ import argparse
 import subprocess
 import numpy as np
 
+try:
+    import cv2
+except ImportError:
+    cv2 = None
+
 os.environ["no_proxy"] = "localhost,127.0.0.1,*"
 os.environ["NO_PROXY"] = "localhost,127.0.0.1,*"
 
@@ -36,12 +41,14 @@ os.makedirs(TMP_AUDIO_DIR, exist_ok=True)
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 def find_ffmpeg():
+    # 1. 优先使用工作区内置高性能 FFmpeg
+    workspace_ff = os.path.join(WORKSPACE_ROOT, "bin", "ffmpeg")
+    if os.path.exists(workspace_ff) and os.access(workspace_ff, os.X_OK):
+        return workspace_ff
+    # 2. 检查系统 PATH
     sys_ff = subprocess.run(["which", "ffmpeg"], stdout=subprocess.PIPE, text=True).stdout.strip()
     if sys_ff:
         return sys_ff
-    tanshi_ff = "/Users/shuozheng/Documents/tanshi/.venv/bin/ffmpeg"
-    if os.path.exists(tanshi_ff):
-        return tanshi_ff
     return "ffmpeg"
 
 FFMPEG = find_ffmpeg()
@@ -136,7 +143,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,PingFang SC,42,&H0000FFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,1,0,1,3.5,2,2,40,40,240,1
+Style: Default,PingFang SC,28,&H0000FFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,1,0,1,3.5,2,2,30,30,180,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -153,13 +160,39 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             sec = t % 60
             return f"{h}:{m:02d}:{sec:05.2f}"
 
-        sub_start = max(0.0, t_start + 0.25)
-        sub_end = min(t_end - 0.15, sub_start + len(text) * 0.22 + 1.2)
+        sub_start = max(0.0, t_start + 0.15)
+        sub_end = min(t_end - 0.15, t_start + max(2.5, len(text) * 0.23 + 0.8))
         events.append(f"Dialogue: 0,{sec_to_ass(sub_start)},{sec_to_ass(sub_end)},Default,,0,0,0,,{text}")
 
     with open(output_ass_path, "w", encoding="utf-8") as f:
         f.write(ass_header + "\n".join(events) + "\n")
     return output_ass_path
+
+def get_video_duration(video_path):
+    """获取视频物理时长（秒）"""
+    if cv2 is not None:
+        try:
+            cap = cv2.VideoCapture(video_path)
+            fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
+            fc = cap.get(cv2.CAP_PROP_FRAME_COUNT) or 192
+            dur = fc / fps
+            cap.release()
+            if dur > 0:
+                return dur
+        except Exception:
+            pass
+
+    ffprobe_bin = os.path.join(WORKSPACE_ROOT, "bin", "ffprobe")
+    if not os.path.exists(ffprobe_bin):
+        ffprobe_bin = "ffprobe"
+    try:
+        cmd = [ffprobe_bin, "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", video_path]
+        res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        if res.returncode == 0:
+            return float(res.stdout.strip())
+    except Exception:
+        pass
+    return 8.0
 
 def assemble_master_video(config_path, output_file=None):
     if not os.path.exists(config_path):
@@ -174,7 +207,6 @@ def assemble_master_video(config_path, output_file=None):
     character = config.get("character") or config.get("出镜女主设定", {})
     character_name = character.get("女主姓名") or character.get("name", "女主")
     
-    # 提取分镜列表 (支持 shots / storyboard.shots / 分镜列表)
     shots = config.get("shots") or config.get("storyboard", {}).get("shots") or config.get("分镜列表", [])
     if not shots:
         print("❌ 错误: 配置文件中未包含有效的分镜列表 (shots)！")
@@ -182,14 +214,15 @@ def assemble_master_video(config_path, output_file=None):
 
     final_output = output_file or os.path.join(OUTPUT_DIR, f"{project_id}_master.mp4")
 
-    print(f"🎬 启动《{food_title}》(女主: {character_name}) 工业级无缝母带成片合成...")
+    print(f"🎬 启动《{food_title}》(出镜女主: {character_name}) 原生音画一体母带合成...")
     print(f"📂 配置文件: {config_path}")
     print(f"🎞️ 分镜数量: {len(shots)} 镜动态叙事")
     print(f"🎯 最终成片目标: {final_output}")
+    print(f"⚙️ FFmpeg 引擎: {FFMPEG}")
 
-    # 1. 验证各分镜视频文件
+    # 1. 检查并收集各分镜源视频
     vids = []
-    shot_durations = []
+    actual_durations = []
     for idx, s in enumerate(shots, start=1):
         sid = s.get("id") or s.get("镜号") or idx
         fname = f"{project_id}_shot{sid}.mp4"
@@ -198,122 +231,111 @@ def assemble_master_video(config_path, output_file=None):
             print(f"❌ 缺少分镜视频: {v_path}")
             return False
         vids.append(v_path)
-        dur = float(s.get("duration") or (float(s.get("end", 6.0)) - float(s.get("start", 0.0))) if "start" in s and "end" in s else s.get("时长", 6.0))
-        shot_durations.append(dur)
+        dur = get_video_duration(v_path)
+        actual_durations.append(dur)
+        print(f"  📽️ [Shot {sid}] 载入源片段: {fname} (时长: {dur:.2f}s)")
 
     print(f"  ✅ 全部 {len(vids)} 个分镜源视频就绪！")
 
-    # 2. 构建动态视频交叉叠化滤镜链 (动态时长 + 裁切 0.25s 初始死帧 + 0.45s xfade)
+    # 2. 构建多镜头平滑过渡时间轴与滤镜链 (xfade 0.45s + acrossfade 0.45s)
     inputs = []
-    video_filters = []
+    filter_parts = []
     fade_dur = 0.45
 
-    for i, (v, dur) in enumerate(zip(vids, shot_durations)):
+    for i, v in enumerate(vids):
         inputs.extend(["-i", v])
-        if i == 0:
-            video_filters.append(f"[{i}:v]settb=AVTB,fps=24,scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,format=yuv420p[v0];")
-        else:
-            net_dur = max(2.0, dur - 0.25)
-            video_filters.append(f"[{i}:v]trim=start=0.25:duration={net_dur:.3f},setpts=PTS-STARTPTS,settb=AVTB,fps=24,scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,format=yuv420p[v{i}];")
+        # 统一规范为 9:16 竖屏 (720x1280), 24fps, 平滑居中
+        filter_parts.append(
+            f"[{i}:v]settb=AVTB,fps=24,scale=720:1280:force_original_aspect_ratio=decrease,"
+            f"pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p[v{i}];"
+        )
+        filter_parts.append(
+            f"[{i}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a{i}];"
+        )
 
-    cur_dur = shot_durations[0]
-    last_label = "v0"
-    shot_timeline = [(0.0, cur_dur)]
+    cur_time = actual_durations[0]
+    last_v = "v0"
+    last_a = "a0"
+    shot_timeline = [(0.0, actual_durations[0])]
 
     for i in range(1, len(vids)):
-        offset = cur_dur - fade_dur
-        out_label = f"xf{i}" if i < len(vids) - 1 else "v_faded"
-        video_filters.append(f"[{last_label}][v{i}]xfade=transition=fade:duration={fade_dur:.2f}:offset={offset:.2f},format=yuv420p[{out_label}];")
-        last_label = out_label
+        offset = cur_time - fade_dur
+        out_v = f"v_xf{i}" if i < len(vids) - 1 else "v_faded"
+        out_a = f"a_xf{i}" if i < len(vids) - 1 else "a_faded"
+
+        filter_parts.append(
+            f"[{last_v}][v{i}]xfade=transition=fade:duration={fade_dur:.2f}:offset={offset:.2f},format=yuv420p[{out_v}];"
+        )
+        filter_parts.append(
+            f"[{last_a}][a{i}]acrossfade=d={fade_dur:.2f}:c1=tri:c2=tri[{out_a}];"
+        )
+
+        last_v = out_v
+        last_a = out_a
         shot_start = offset
-        net_dur = max(2.0, shot_durations[i] - 0.25)
-        cur_dur = offset + net_dur
-        shot_timeline.append((shot_start, cur_dur))
+        cur_time = offset + actual_durations[i]
+        shot_timeline.append((shot_start, cur_time))
 
-    total_video_dur = cur_dur
-    print(f"  🎞️ 视频平滑叠化完成！共 {len(vids)} 镜头无缝融合，成片画面净总长: {total_video_dur:.2f} 秒")
+    total_video_dur = cur_time
+    print(f"  🎞️ 视频与原生音频平滑叠化完成！共 {len(vids)} 镜头无缝融合，成片画面净总长: {total_video_dur:.2f} 秒")
 
-    # 3. 准备高清真人母语配音 (edge-tts)
-    voice_files = []
-    voice_inputs = []
-    v_mix_filters = []
-
-    voice_persona = character.get("voice_persona") or character.get("固定说话音色", {})
-    voice_name = voice_persona.get("voice_name", "zh-CN-XiaoxiaoNeural")
-    voice_rate = voice_persona.get("rate", "+0%")
-    voice_pitch = voice_persona.get("pitch", "+0Hz")
-
-    for i, s in enumerate(shots):
-        sid = s.get("id") or s.get("镜号") or (i + 1)
-        text = s.get("dialogue_cn") or s.get("dialogue") or s.get("旁白台词") or s.get("narration", "")
-        clean_voice = os.path.join(TMP_AUDIO_DIR, f"{project_id}_voice_shot{sid}.wav")
-
-        if not os.path.exists(clean_voice) and text:
-            raw_mp3 = os.path.join(TMP_AUDIO_DIR, f"{project_id}_raw_shot{sid}.mp3")
-            try:
-                import edge_tts
-                async def gen_tts():
-                    comm = edge_tts.Communicate(text, voice=voice_name, rate=voice_rate, pitch=voice_pitch)
-                    await comm.save(raw_mp3)
-                asyncio.run(gen_tts())
-                # 转为 48k 纯净双声道 wav
-                subprocess.run([
-                    FFMPEG, "-y", "-i", raw_mp3, "-ar", "48000", "-ac", "2", clean_voice
-                ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            except Exception as e:
-                print(f"  ⚠️ TTS 合成提示: {e}")
-
-        if os.path.exists(clean_voice):
-            voice_files.append((i, clean_voice, shot_timeline[i][0]))
-
-    # 4. 生成字幕 ASS 文件
+    # 3. 生成大字彩色字幕文件 (ASS 格式)
     ass_path = os.path.join(TMP_AUDIO_DIR, f"{project_id}_subtitles.ass")
     generate_subtitles_ass(shots, shot_timeline, ass_path)
+    escaped_ass = ass_path.replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
+    filter_parts.append(f"[{last_v}]ass='{escaped_ass}'[v_subtitled];")
+    final_v_label = "v_subtitled"
 
-    # 5. 生成 BGM 底轨并混音
+    # 4. 生成民俗市井 BGM 并与原生音频混音
     bgm_path = os.path.join(TMP_AUDIO_DIR, f"{project_id}_bgm.wav")
-    synthesize_chinese_food_bgm(duration=total_video_dur + 2.0, out_path=bgm_path)
+    synthesize_chinese_food_bgm(duration=total_video_dur + 3.0, out_path=bgm_path)
+    bgm_idx = len(vids)
+    inputs.extend(["-i", bgm_path])
 
-    # 6. 最终封装
+    filter_parts.append(f"[{bgm_idx}:a]volume=0.12[bgm_soft];")
+    filter_parts.append(f"[{last_a}][bgm_soft]amix=inputs=2:duration=first:dropout_transition=2,volume=1.25[a_final];")
+    final_a_label = "a_final"
+
+    # 5. 执行最终压制与合成
     print(f"🚀 正在执行最终母带压制与字幕烧录: {os.path.basename(final_output)} ...")
+    full_filter_complex = "".join(filter_parts)
+
     final_cmd = [
         FFMPEG, "-y",
         *inputs,
-        "-i", bgm_path,
-        "-filter_complex", "".join(video_filters),
-        "-map", f"[{last_label}]",
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19",
+        "-filter_complex", full_filter_complex,
+        "-map", f"[{final_v_label}]",
+        "-map", f"[{final_a_label}]",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19", "-preset", "fast",
+        "-c:a", "aac", "-b:a", "192k",
         "-t", f"{total_video_dur:.2f}",
         final_output
     ]
-    subprocess.run(final_cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    res = subprocess.run(final_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    if res.returncode != 0:
+        print(f"❌ FFmpeg 压制失败: {res.stderr[-500:]}")
+        return False
 
     if os.path.exists(final_output) and os.path.getsize(final_output) > 100000:
         file_mb = os.path.getsize(final_output) / (1024 * 1024)
-        print(f"\n🎉 [合成成功] 成片已输出至: {final_output} ({file_mb:.2f} MB, {total_video_dur:.1f}s)")
+        print(f"\n🎉 [合成成功] 45秒级母带成片已输出至: {final_output} ({file_mb:.2f} MB, {total_video_dur:.1f}s)")
+        print(f"  📺 分辨率: 720x1280 (9:16 竖屏短视频)")
+        print(f"  👸 出镜女主: {character_name}")
+        print(f"  🔊 音频模式: Veo 原生中文对白 + 炭火油花环境拟音 + 柔和民俗 BGM (0 外部 lipsync)")
+        print(f"  📝 字幕格式: 9:16 居中靠底黄色大字黑描边安全区字幕")
         return True
     else:
-        print(f"\n⚠️ 合成命令已完成，请检查输出文件。")
+        print(f"\n⚠️ 合成输出异常，请检查日志。")
         return False
 
 def main():
-    parser = argparse.ArgumentParser(description="中华美食短视频终极工业级母带合成管线 (V4 动态通用版)")
-    parser.add_argument("--config", type=str, default=None, help="项目 JSON 配置文件路径")
+    parser = argparse.ArgumentParser(description="中华美食短视频终极工业级母带合成管线 (V5 原生音画一体版)")
+    parser.add_argument("--config", type=str, default="projects/zibo_shaokao_45s.json", help="项目 JSON 配置文件路径")
     parser.add_argument("--out", type=str, default=None, help="自定义输出 MP4 路径")
     args = parser.parse_args()
 
-    target_cfg = args.config
-    if not target_cfg:
-        examples_dir = os.path.join(WORKSPACE_ROOT, "examples")
-        if os.path.exists(examples_dir):
-            jsons = sorted([f for f in os.listdir(examples_dir) if f.endswith(".json") and not f.startswith(".")])
-            if jsons:
-                target_cfg = os.path.join(examples_dir, jsons[0])
-        if not target_cfg:
-            print("❌ 错误: 请通过 --config 指定项目配置文件！")
-            return
-
-    assemble_master_video(target_cfg, output_file=args.out)
+    assemble_master_video(args.config, output_file=args.out)
 
 if __name__ == "__main__":
     main()

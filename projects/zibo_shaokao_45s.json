@@ -95,7 +95,7 @@
     "style": "第一人称出镜面对镜头亲口说中文大白话 (真实有趣有态度)",
     "total_chars": 148,
     "segments": {
-      "shot1": "在淄博直接撸串？本地人看了都摇头！",
+      "shot1": "淄博烧烤就得这么吃，小饼卷肉加大葱，真的太香了！",
       "shot2": "带你们来老排档，每桌标配小红泥炭炉，这排面太地道了！",
       "shot3": "五花肉在炭火上滋啦冒油花，小火星乱窜，这香气谁顶得住！",
       "shot4": "小饼抹上面酱，压上嫩葱反手利落抽签，焦脆肉块全留下！",
@@ -104,9 +104,9 @@
     }
   },
   "narration": {
-    "total_chars": 148,
+    "total_chars": 149,
     "segments": {
-      "shot1": "在淄博直接撸串？本地人看了都摇头！",
+      "shot1": "淄博烧烤就得这么吃，小饼卷肉加大葱，真的太香了！",
       "shot2": "带你们来老排档，每桌标配小红泥炭炉，这排面太地道了！",
       "shot3": "五花肉在炭火上滋啦冒油花，小火星乱窜，这香气谁顶得住！",
       "shot4": "小饼抹上面酱，压上嫩葱反手利落抽签，焦脆肉块全留下！",
@@ -125,17 +125,17 @@
       {
         "id": 1,
         "start": 0.0,
-        "end": 4.0,
-        "duration": 4.0,
+        "end": 8.0,
+        "duration": 8.0,
         "function": "hook",
         "title": "动态黄金抓人钩子 (女主直视镜头亲口说台词)",
         "focus": "character+food",
         "reference_strategy": "character_reference",
         "initial_image": "assets/character_master/girl_sichuan_spicy_1789284409933.jpg",
         "action": "女主赵子晴手持或托着刚出炉冒热气的淄博烧烤直视镜头，眼神灵动自信带点俏皮，亲口说出抓人台词，嘴唇动作自然清晰",
-        "dialogue_cn": "在淄博直接撸串？本地人看了都摇头！",
-        "dialogue": "在淄博直接撸串？本地人看了都摇头！",
-        "narration": "在淄博直接撸串？本地人看了都摇头！",
+        "dialogue_cn": "淄博烧烤就得这么吃，小饼卷肉加大葱，真的太香了！",
+        "dialogue": "淄博烧烤就得这么吃，小饼卷肉加大葱，真的太香了！",
+        "narration": "淄博烧烤就得这么吃，小饼卷肉加大葱，真的太香了！",
         "prompt": "中近景平滑向前轻快微推镜头。画面主体人物五官面貌、发型与服装严格100%与角色定妆参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主手持或轻托着刚出锅冒着浓白热气的淄博烧烤面向镜头，眼神灵动俏皮带点调侃。直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，亲口说出抓人台词。刚出锅的美食热气腾腾升腾，市井大排档热闹欢快氛围，周围食客笑语喧腾，高食欲明亮暖光，真实细腻生活质感，浅景深虚化背景。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech.",
         "prompt_cn": "中近景平滑向前轻快微推镜头。画面主体人物五官面貌、发型与服装严格100%与角色定妆参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主手持或轻托着刚出锅冒着浓白热气的淄博烧烤面向镜头，眼神灵动俏皮带点调侃。直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，亲口说出抓人台词。刚出锅的美食热气腾腾升腾，市井大排档热闹欢快氛围，周围食客笑语喧腾，高食欲明亮暖光，真实细腻生活质感，浅景深虚化背景。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech."
       },
@@ -233,9 +233,9 @@
       "reference_strategy": "character_reference",
       "initial_image": "assets/character_master/girl_sichuan_spicy_1789284409933.jpg",
       "action": "女主赵子晴手持或托着刚出炉冒热气的淄博烧烤直视镜头，眼神灵动自信带点俏皮，亲口说出抓人台词，嘴唇动作自然清晰",
-      "dialogue_cn": "在淄博直接撸串？本地人看了都摇头！",
-      "dialogue": "在淄博直接撸串？本地人看了都摇头！",
-      "narration": "在淄博直接撸串？本地人看了都摇头！",
+      "dialogue_cn": "淄博烧烤就得这么吃，小饼卷肉加大葱，真的太香了！",
+      "dialogue": "淄博烧烤就得这么吃，小饼卷肉加大葱，真的太香了！",
+      "narration": "淄博烧烤就得这么吃，小饼卷肉加大葱，真的太香了！",
       "prompt": "中近景平滑向前轻快微推镜头。画面主体人物五官面貌、发型与服装严格100%与角色定妆参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主手持或轻托着刚出锅冒着浓白热气的淄博烧烤面向镜头，眼神灵动俏皮带点调侃。直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，亲口说出抓人台词。刚出锅的美食热气腾腾升腾，市井大排档热闹欢快氛围，周围食客笑语喧腾，高食欲明亮暖光，真实细腻生活质感，浅景深虚化背景。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech.",
       "prompt_cn": "中近景平滑向前轻快微推镜头。画面主体人物五官面貌、发型与服装严格100%与角色定妆参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主手持或轻托着刚出锅冒着浓白热气的淄博烧烤面向镜头，眼神灵动俏皮带点调侃。直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，亲口说出抓人台词。刚出锅的美食热气腾腾升腾，市井大排档热闹欢快氛围，周围食客笑语喧腾，高食欲明亮暖光，真实细腻生活质感，浅景深虚化背景。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech."
     },
