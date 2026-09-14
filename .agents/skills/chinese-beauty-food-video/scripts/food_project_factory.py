@@ -429,10 +429,11 @@ def generate_first_person_dialogue(food_profile: dict, char: dict, hook: str) ->
         "total_chars": total_chars
     }
 
-def build_v3_storyboard(food_profile: dict, char: dict, hook: str, dialogue_data: dict) -> list:
+def build_v3_storyboard(food_profile: dict, char: dict, hook: str, dialogue_data: dict, style: str = "lively_realism") -> list:
     """
     Stage 5: 动态 6 镜纯中文分镜架构规划
-    - 严格遵循 100% 纯中文电影级六段式提示词公式 (纯中文提示词，严禁英文机位词)；
+    - 严格遵循 100% 纯中文地道提示词公式 (纯中文提示词，严禁英文机位词)；
+    - 默认视觉基调：欢快真实感与热闹市井烟火气 (style='lively_realism')，拒绝死板冷色电影腔；
     - 注入女主纯中文视觉强锁定 (hair_face_anchor_cn, wardrobe_anchor_cn)；
     - 注入女主直视镜头张口说中文的生动口播指令 (speaking_style_cn)；
     - 严苛纯中文负向排斥约束 (negative_prompt_cn)；
@@ -460,55 +461,109 @@ def build_v3_storyboard(food_profile: dict, char: dict, hook: str, dialogue_data
     is_chilled = any(kw in food for kw in ["生腌", "刺身", "鱼生", "冷盘", "凉拌", "冻", "冰"])
     is_noodle_soup = any(kw in food for kw in ["面", "粉", "汤", "火锅", "粥", "抄手", "馄饨"])
 
-    if is_chilled:
-        shot1_food_interaction = f"女主在餐桌前轻托着碎冰盘上晶莹剔透、泛着鲜亮油润光泽的{food}面向镜头。{speaking_style}，亲口说出抓人台词。"
-        shot1_atmosphere = "碎冰盘上海鲜晶莹诱人，市井暖色温润光影，真实细腻皮肤质感，浅景深虚化背景，4K电影级超高清画质。"
-        shot2_scene = f"背景中其他食客愉快交谈，海鲜档口碎冰与新鲜食材陈列丰富。暖色调市井街头光影，丰富的空间层次景深，电影胶片质感。"
-        shot3_atmosphere = f"冰盘上碎冰晶莹透亮，酱汁鲜亮油润，大蒜碎与红辣椒粒点缀其间，食材呈现出新鲜饱满的天然微透明胶质光泽。"
-        shot4_atmosphere = f"食材表面挂满鲜亮晶莹的秘制生腌酱汁，红膏诱人，肉质如果冻般剔透，层次分明，令人垂涎欲滴。"
-        shot1_action = f"女主{char_name}轻托着冰镇新鲜晶莹的{food}直视镜头，眼神灵动自信，亲口说出抓人台词，嘴唇动作自然清晰"
-    elif is_noodle_soup:
-        shot1_food_interaction = f"女主在餐桌前轻托着刚端上桌、冒着浓白热气与诱人浓香的{food}面向镜头。{speaking_style}，亲口说出抓人台词。"
-        shot1_atmosphere = "刚出锅的美食与镜头之间热气袅袅升腾，市井暖色温润光影，真实细腻皮肤质感，浅景深虚化背景，4K电影级超高清画质。"
-        shot2_scene = f"背景中其他食客愉快交谈，灶台大锅翻滚升腾起层层白色热气蒸汽。暖色调市井街头光影，丰富的空间层次景深，电影胶片质感。"
-        shot3_atmosphere = f"大锅中浓白热气与鲜香氤氲升腾，汤汁红油翻滚沸腾，食材在热力中剧烈律动，在暖色灯光下折射出诱人光泽。"
-        shot4_atmosphere = f"面条与食材表面挂满浓郁汤汁与红亮辣油，热气持续缓缓升腾，层次分明，令人垂涎欲滴。"
-        shot1_action = f"女主{char_name}在桌前轻托着热气腾腾的{food}直视镜头，眼神灵动自信，亲口说出抓人台词，嘴唇动作自然清晰"
+    if style == "cinematic":
+        # 传统电影感分支
+        if is_chilled:
+            shot1_food_interaction = f"女主在餐桌前轻托着碎冰盘上晶莹剔透、泛着鲜亮油润光泽的{food}面向镜头。{speaking_style}，亲口说出抓人台词。"
+            shot1_atmosphere = "碎冰盘上海鲜晶莹诱人，市井暖色温润光影，真实细腻皮肤质感，浅景深虚化背景，4K超高清画质。"
+            shot2_scene = f"背景中其他食客愉快交谈，海鲜档口碎冰与新鲜食材陈列丰富。暖色调市井街头光影，丰富的空间层次景深，电影胶片质感。"
+            shot3_atmosphere = f"冰盘上碎冰晶莹透亮，酱汁鲜亮油润，大蒜碎与红辣椒粒点缀其间，食材呈现出新鲜饱满的天然微透明胶质光泽。"
+            shot4_atmosphere = f"食材表面挂满鲜亮晶莹的秘制生腌酱汁，红膏诱人，肉质如果冻般剔透，层次分明，令人垂涎欲滴。"
+            shot1_action = f"女主{char_name}轻托着冰镇新鲜晶莹的{food}直视镜头，眼神灵动自信，亲口说出抓人台词，嘴唇动作自然清晰"
+        elif is_noodle_soup:
+            shot1_food_interaction = f"女主在餐桌前轻托着刚端上桌、冒着浓白热气与诱人浓香的{food}面向镜头。{speaking_style}，亲口说出抓人台词。"
+            shot1_atmosphere = "刚出锅的美食与镜头之间热气袅袅升腾，市井暖色温润光影，真实细腻皮肤质感，浅景深虚化背景，4K超高清画质。"
+            shot2_scene = f"背景中其他食客愉快交谈，灶台大锅翻滚升腾起层层白色热气蒸汽。暖色调市井街头光影，丰富的空间层次景深，电影胶片质感。"
+            shot3_atmosphere = f"大锅中浓白热气与鲜香氤氲升腾，汤汁红油翻滚沸腾，食材在热力中剧烈律动，在暖色灯光下折射出诱人光泽。"
+            shot4_atmosphere = f"面条与食材表面挂满浓郁汤汁与红亮辣油，热气持续缓缓升腾，层次分明，令人垂涎欲滴。"
+            shot1_action = f"女主{char_name}在桌前轻托着热气腾腾的{food}直视镜头，眼神灵动自信，亲口说出抓人台词，嘴唇动作自然清晰"
+        else:
+            shot1_food_interaction = f"女主手持或轻托着刚出锅冒着浓白热气的{food}面向镜头。{speaking_style}，亲口说出抓人台词。"
+            shot1_atmosphere = "刚出锅的美食与镜头之间热气袅袅升腾，市井暖色温润光影，真实细腻皮肤质感，浅景深虚化背景，4K超高清画质。"
+            shot2_scene = f"背景中其他食客愉快交谈，后厨灶台翻滚升腾起层层白色热气蒸汽。暖色调市井街头光影，丰富的空间层次景深，电影胶片质感。"
+            shot3_atmosphere = f"锅中浓白热气与香气氤氲升腾，热油滋啦作响，食材与酱汁在热力中剧烈翻滚，油脂在暖色灯光下折射出诱人光泽。"
+            shot4_atmosphere = f"食材表面挂满浓郁酱汁，油润金黄，热气持续缓缓升腾，层次分明，令人垂涎欲滴。"
+            shot1_action = f"女主{char_name}手持或托着刚出炉冒热气的{food}直视镜头，眼神灵动自信，亲口说出抓人台词，嘴唇动作自然清晰"
+
+        shot1_prompt = (
+            f"中近景平滑向前微推镜头。画面主体人物五官面貌、发型与服装严格100%与角色定妆参考图完全一致：{face_anchor}，{wardrobe_anchor}。"
+            f"{shot1_food_interaction}"
+            f"{shot1_atmosphere}"
+            f"负向约束：{neg_prompt}。"
+        )
+        shot2_prompt = (
+            f"电影感中景，平滑水平横摇慢移。画面主体人物容貌、发型与服装严格100%与参考图完全一致：{face_anchor}，{wardrobe_anchor}。"
+            f"女主自然端坐在{city}市井地道餐馆的餐桌前，面对镜头自然从容，{speaking_style}，向观众介绍这家地道馆子。"
+            f"{shot2_scene}"
+            f"负向约束：{neg_prompt}。"
+        )
+        shot3_prompt = (
+            f"微距特写镜头，微向下俯拍。聚焦{city}{food}最具代表性的地道制作高潮：{proc_cn}。"
+            f"{shot3_atmosphere}"
+            f"逼真的物理烹饪动态，极致微距细节，4K电影级超高清质感。"
+            f"负向约束：严禁人物杂乱大脸，严禁卡通动漫，严禁CG塑料假质感，严禁画面模糊低清。"
+        )
+        shot4_prompt = (
+            f"微距动态跟随特写镜头。聚焦{food}的地道吃法细节与诱人质感：{eating_cn}。"
+            f"{shot4_atmosphere}"
+            f"超写实微距质感，平滑运镜，浅景深，市井暖色温润光感。"
+            f"负向约束：严禁畸变手指，严禁多余手指或肢体，严禁餐具扭曲变形，严禁卡通动漫，严禁模糊低清。"
+        )
+        shot5_prompt_tail = "柔和人像轮廓光，真实皮肤纹理与毛孔细节，浅景深。"
+        shot6_prompt_atmosphere = "温馨温暖的夜市暖光氛围，柔和轮廓金光勾勒发丝与肩膀，电影母带级调色质感。"
     else:
-        shot1_food_interaction = f"女主手持或轻托着刚出锅冒着浓白热气的{food}面向镜头。{speaking_style}，亲口说出抓人台词。"
-        shot1_atmosphere = "刚出锅的美食与镜头之间热气袅袅升腾，市井暖色温润光影，真实细腻皮肤质感，浅景深虚化背景，4K电影级超高清画质。"
-        shot2_scene = f"背景中其他食客愉快交谈，后厨灶台翻滚升腾起层层白色热气蒸汽。暖色调市井街头光影，丰富的空间层次景深，电影胶片质感。"
-        shot3_atmosphere = f"锅中浓白热气与香气氤氲升腾，热油滋啦作响，食材与酱汁在热力中剧烈翻滚，油脂在暖色灯光下折射出诱人光泽。"
-        shot4_atmosphere = f"食材表面挂满浓郁酱汁，油润金黄，热气持续缓缓升腾，层次分明，令人垂涎欲滴。"
-        shot1_action = f"女主{char_name}手持或托着刚出炉冒热气的{food}直视镜头，眼神灵动自信，亲口说出抓人台词，嘴唇动作自然清晰"
+        # 默认：欢快真实感与热闹市井氛围 (lively_realism)
+        if is_chilled:
+            shot1_food_interaction = f"女主在餐桌前轻托着碎冰盘上晶莹剔透、泛着鲜亮油润光泽的{food}面向镜头。{speaking_style}，亲口说出抓人台词。"
+            shot1_atmosphere = "碎冰盘上海鲜晶莹诱人，市井排档热闹欢快氛围，周围食客笑语喧腾，高食欲明亮暖光，真实细腻生活质感，浅景深虚化背景。"
+            shot2_scene = f"背景中周围食客围炉欢聚、举杯畅聊、笑语欢声，海鲜档口碎冰与新鲜食材琳琅满目，气氛热烈热闹。明亮温馨市井街头光影，充满烟火气的真实生活质感。"
+            shot3_atmosphere = f"冰盘上碎冰晶莹透亮，酱汁鲜亮油润，大蒜碎与红辣椒粒点缀其间，食材呈现出新鲜饱满的天然微透明胶质光泽，热闹后厨生机勃勃。"
+            shot4_atmosphere = f"食材表面挂满鲜亮晶莹的秘制生腌酱汁，红膏诱人，肉质如果冻般剔透，层次分明，令人垂涎欲滴。"
+            shot1_action = f"女主{char_name}轻托着冰镇新鲜晶莹的{food}直视镜头，眼神灵动自信，亲口说出抓人台词，嘴唇动作自然清晰"
+        elif is_noodle_soup:
+            shot1_food_interaction = f"女主在餐桌前轻托着刚端上桌、冒着浓白热气与诱人浓香的{food}面向镜头。{speaking_style}，亲口说出抓人台词。"
+            shot1_atmosphere = "刚出锅的美食热气腾腾升腾，市井排档热闹欢快氛围，周围食客笑语喧腾，高食欲明亮暖光，真实细腻生活质感，浅景深虚化背景。"
+            shot2_scene = f"背景中周围食客围炉欢聚、举杯畅聊、笑语欢声，气氛热烈热闹，后厨大锅翻滚升腾起层层白色热气蒸汽，充满接地气的市井人间烟火与生机勃勃的真实生活质感。"
+            shot3_atmosphere = f"大锅中浓白热气与鲜香氤氲升腾，汤汁红油翻滚沸腾，食材在热力中剧烈律动，在明亮暖色灯光下折射出诱人光泽，热烈欢快的烹饪动态。"
+            shot4_atmosphere = f"面条与食材表面挂满浓郁汤汁与红亮辣油，热气持续缓缓升腾，层次分明，令人垂涎欲滴。"
+            shot1_action = f"女主{char_name}在桌前轻托着热气腾腾的{food}直视镜头，眼神灵动自信，亲口说出抓人台词，嘴唇动作自然清晰"
+        else:
+            shot1_food_interaction = f"女主手持或轻托着刚出锅冒着浓白热气的{food}面向镜头。{speaking_style}，亲口说出抓人台词。"
+            shot1_atmosphere = "刚出锅的美食热气腾腾升腾，市井大排档热闹欢快氛围，周围食客笑语喧腾，高食欲明亮暖光，真实细腻生活质感，浅景深虚化背景。"
+            shot2_scene = f"背景中周围食客围炉欢聚、举杯畅聊、笑语欢声，气氛热烈热闹，后厨灶台翻腾升腾起层层白色热气蒸汽，充满接地气的市井人间烟火与生机勃勃的真实生活质感。"
+            shot3_atmosphere = f"锅中浓白热气与香气氤氲升腾，热油滋啦作响，食材与酱汁在猛火热力中剧烈翻滚，油脂在明亮暖光下折射出诱人光泽，热烈欢快的烹饪动态。"
+            shot4_atmosphere = f"食材表面挂满浓郁酱汁，油润金黄，热气持续缓缓升腾，层次分明，令人垂涎欲滴。"
+            shot1_action = f"女主{char_name}手持或托着刚出炉冒热气的{food}直视镜头，眼神灵动自信，亲口说出抓人台词，嘴唇动作自然清晰"
 
-    shot1_prompt = (
-        f"中近景平滑向前微推镜头。画面主体人物五官面貌、发型与服装严格100%与角色定妆参考图完全一致：{face_anchor}，{wardrobe_anchor}。"
-        f"{shot1_food_interaction}"
-        f"{shot1_atmosphere}"
-        f"负向约束：{neg_prompt}。"
-    )
+        shot1_prompt = (
+            f"中近景平滑向前轻快微推镜头。画面主体人物五官面貌、发型与服装严格100%与角色定妆参考图完全一致：{face_anchor}，{wardrobe_anchor}。"
+            f"{shot1_food_interaction}"
+            f"{shot1_atmosphere}"
+            f"负向约束：{neg_prompt}。"
+        )
 
-    shot2_prompt = (
-        f"电影感中景，平滑水平横摇慢移。画面主体人物容貌、发型与服装严格100%与参考图完全一致：{face_anchor}，{wardrobe_anchor}。"
-        f"女主自然端坐在{city}市井地道餐馆的餐桌前，面对镜头自然从容，{speaking_style}，向观众介绍这家地道馆子。"
-        f"{shot2_scene}"
-        f"负向约束：{neg_prompt}。"
-    )
+        shot2_prompt = (
+            f"明快中景，平滑水平横摇慢移。画面主体人物容貌、发型与服装严格100%与参考图完全一致：{face_anchor}，{wardrobe_anchor}。"
+            f"女主神态自然端坐在{city}市井地道餐馆的餐桌前，笑容亲切明朗，{speaking_style}，欢快向观众介绍这家地道馆子。"
+            f"{shot2_scene}"
+            f"负向约束：{neg_prompt}。"
+        )
 
-    shot3_prompt = (
-        f"电影级微距特写镜头，微向下俯拍。聚焦{city}{food}最具代表性的地道制作高潮：{proc_cn}。"
-        f"{shot3_atmosphere}"
-        f"逼真的物理烹饪动态，极致微距细节，4K电影级超高清质感。"
-        f"负向约束：严禁人物杂乱大脸，严禁卡通动漫，严禁CG塑料假质感，严禁画面模糊低清。"
-    )
+        shot3_prompt = (
+            f"生动微距特写镜头，微向下俯拍。聚焦{city}{food}最具代表性的地道制作高潮：{proc_cn}。"
+            f"{shot3_atmosphere}"
+            f"逼真的物理烹饪动态，热烈欢快的现场动态，极致微距食欲细节，生动写实质感。"
+            f"负向约束：严禁人物杂乱大脸，严禁卡通动漫，严禁CG塑料假质感，严禁画面模糊低清。"
+        )
 
-    shot4_prompt = (
-        f"微距动态跟随特写镜头。聚焦{food}的地道吃法细节与诱人质感：{eating_cn}。"
-        f"{shot4_atmosphere}"
-        f"超写实微距质感，平滑运镜，浅景深，市井暖色温润光感。"
-        f"负向约束：严禁畸变手指，严禁多余手指或肢体，严禁餐具扭曲变形，严禁卡通动漫，严禁模糊低清。"
-    )
+        shot4_prompt = (
+            f"微距动态跟随特写镜头。聚焦{food}的地道吃法细节与诱人质感：{eating_cn}。"
+            f"{shot4_atmosphere}"
+            f"超写实微距质感，轻快运镜，市井暖色明亮光感，真实生活细节。"
+            f"负向约束：严禁畸变手指，严禁多余手指或肢体，严禁餐具扭曲变形，严禁卡通动漫，严禁模糊低清。"
+        )
+        shot5_prompt_tail = "柔和明亮人像光，真实皮肤纹理与生动欢快微表情，热闹欢快背景虚化。"
+        shot6_prompt_atmosphere = "周围市井排档人声鼎沸、烟火气十足，明朗温馨暖调光影，生活真实感拉满。"
 
     if any(kw in food for kw in ["面", "粉", "丝", "面条"]):
         eat_motion = f"女主用筷子挑起刚做好的{food}大口吸溜送入口中，自然真实咀嚼品尝，下颌与面颊肌肉自然律动。"
@@ -521,21 +576,36 @@ def build_v3_storyboard(food_profile: dict, char: dict, hook: str, dialogue_data
     else:
         eat_motion = f"女主将刚做好的{food}送入口中，自然真实咀嚼品尝，下颌与面颊肌肉自然律动。"
 
-    shot5_prompt = (
-        f"中近景人像肖像镜头。画面主体人物容貌、发型与服装严格100%与参考图完全一致：{face_anchor}，{wardrobe_anchor}。"
-        f"{eat_motion}"
-        f"在味道爆发的瞬间微顿半秒，眼神瞬间放大，流露出被极致美味惊艳到的真实喜悦与赞许点头。"
-        f"随后她直接抬眸直视摄像机镜头，{speaking_style}，真实分享第一口口感点评，神情真诚生动。"
-        f"柔和人像轮廓光，真实皮肤纹理与毛孔细节，浅景深。"
-        f"负向约束：{neg_prompt}。"
-    )
-
-    shot6_prompt = (
-        f"电影感中近景固定机位。画面主体人物容貌、发型与服装严格100%与参考图完全一致：{face_anchor}，{wardrobe_anchor}。"
-        f"品尝咽下美食后，女主坦荡从容直视摄像机镜头，眼神自信迷人，面带自然灿烂的微笑，{speaking_style}，亲口说出记忆金句台词，语毕从容优雅轻微点头致意。"
-        f"温馨温暖的夜市暖光氛围，柔和轮廓金光勾勒发丝与肩膀，电影母带级调色质感。"
-        f"负向约束：{neg_prompt}。"
-    )
+    if style == "cinematic":
+        shot5_prompt = (
+            f"中近景人像肖像镜头。画面主体人物容貌、发型与服装严格100%与参考图完全一致：{face_anchor}，{wardrobe_anchor}。"
+            f"{eat_motion}"
+            f"在味道爆发的瞬间微顿半秒，眼神瞬间放大，流露出被极致美味惊艳到的真实喜悦与赞许点头。"
+            f"随后她直接抬眸直视摄像机镜头，{speaking_style}，真实分享第一口口感点评，神情真诚生动。"
+            f"{shot5_prompt_tail}"
+            f"负向约束：{neg_prompt}。"
+        )
+        shot6_prompt = (
+            f"电影感中近景固定机位。画面主体人物容貌、发型与服装严格100%与参考图完全一致：{face_anchor}，{wardrobe_anchor}。"
+            f"品尝咽下美食后，女主坦荡从容直视摄像机镜头，眼神自信迷人，面带自然灿烂的微笑，{speaking_style}，亲口说出记忆金句台词，语毕从容优雅轻微点头致意。"
+            f"{shot6_prompt_atmosphere}"
+            f"负向约束：{neg_prompt}。"
+        )
+    else:
+        shot5_prompt = (
+            f"中近景人像肖像镜头。画面主体人物容貌、发型与服装严格100%与参考图完全一致：{face_anchor}，{wardrobe_anchor}。"
+            f"{eat_motion}"
+            f"在味道爆发的瞬间微顿半秒，眼神瞬间放大，流露出被极致美味惊艳到的真实喜悦与赞许点头。"
+            f"随后她直接抬眸直视摄像机镜头，神态明媚亲和、充满感染力，{speaking_style}，真实分享第一口口感点评，神情真诚欢快。"
+            f"{shot5_prompt_tail}"
+            f"负向约束：{neg_prompt}。"
+        )
+        shot6_prompt = (
+            f"中近景固定机位。画面主体人物容貌、发型与服装严格100%与参考图完全一致：{face_anchor}，{wardrobe_anchor}。"
+            f"品尝咽下美食后，女主坦荡从容直视摄像机镜头，眉眼弯弯，面带灿烂亲切的微笑，{speaking_style}，亲口说出记忆金句台词，语毕欢快明朗轻微点头致意。"
+            f"{shot6_prompt_atmosphere}"
+            f"负向约束：{neg_prompt}。"
+        )
 
     VEO_SPEECH_CONDITIONING_PARAGRAPH = (
         "Correct Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. "
@@ -650,8 +720,8 @@ def build_v3_storyboard(food_profile: dict, char: dict, hook: str, dialogue_data
     ]
     return shots
 
-def create_v2_project(food_name: str, city: str = "", character_query: str = None, output_path: str = None):
-    """主工厂入口：生成完整的 V4 项目工程配置 (100% 纯中文提示词 + 女主亲口说中文台词)"""
+def create_v2_project(food_name: str, city: str = "", character_query: str = None, output_path: str = None, style: str = "lively_realism"):
+    """主工厂入口：生成完整的 V5 项目工程配置 (100% 纯中文提示词 + 欢快真实热闹市井版 + 女主亲口说中文台词)"""
     pool = load_character_pool()
     char = select_character(pool, character_query, food_name, city)
     food_profile = conduct_food_research(food_name, city=city or char.get("city", ""))
@@ -660,18 +730,23 @@ def create_v2_project(food_name: str, city: str = "", character_query: str = Non
     selected_hook = hooks[0]
     
     dialogue_data = generate_first_person_dialogue(food_profile, char, selected_hook)
-    storyboard = build_v3_storyboard(food_profile, char, selected_hook, dialogue_data)
+    storyboard = build_v3_storyboard(food_profile, char, selected_hook, dialogue_data, style=style)
     
     if output_path:
         project_id = os.path.splitext(os.path.basename(output_path))[0]
     else:
         project_id = f"{food_profile.get('city_en', 'food')}_{food_name}_45s"
     
+    style_label = "欢快真实市井感" if style == "lively_realism" else ("真人电影感" if style == "cinematic" else "温馨生活Vlog感")
+    
     config = {
         "project_id": project_id,
         "title": f"{food_profile['city']}{food_name}",
         "food_title": food_profile["canonical_name"],
         "city": food_profile["city"],
+        "style": style,
+        "video_style": style_label,
+        "tone": "欢快热烈、真实接地气、充满食欲" if style == "lively_realism" else "真实、有趣、有态度",
         "character": {
             "character_id": char.get("character_id", "shen_zhao_yujie"),
             "女主姓名": char.get("name", "女主"),
@@ -706,7 +781,8 @@ def create_v2_project(food_name: str, city: str = "", character_query: str = Non
             "total_shots": len(storyboard),
             "target_duration": 45.0,
             "aspect_ratio": "9:16",
-            "prompt_language": "100% 纯中文电影级六段式提示词 (严禁英文机位词)",
+            "style": style,
+            "prompt_language": "100% 纯中文六段式提示词 (严禁英文机位词，主打欢快真实热闹市井感)",
             "dialogue_language": "100% 地道中文大白话 (出镜女主亲口说台词，严禁装腔AI词)",
             "shots": storyboard
         },
@@ -721,25 +797,27 @@ def create_v2_project(food_name: str, city: str = "", character_query: str = Non
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(config, f, ensure_ascii=False, indent=2)
 
-    print(f"✨ [V4 全案生成成功] 已生成《{config['food_title']}》45秒动态工程配置！")
+    print(f"✨ [V5 全案生成成功] 已生成《{config['food_title']}》45秒动态工程配置！")
     print(f"📁 配置文件: {output_path}")
     print(f"👸 选定女主: {config['character']['女主姓名']} ({config['character']['风格定位']})")
+    print(f"🎨 视觉风格: {style_label} ({style})")
     print(f"🎯 核心角度: {angle['id']} - {angle['desc']}")
     print(f"🪝 女主黄金钩子: {selected_hook}")
     print(f"📝 女主台词字数: {dialogue_data['total_chars']} 字 (标准大白话区间: 120-155字)")
-    print(f"🎬 分镜提示词: 100% 纯中文电影级提示词 + 亲口说中文口型动作锁定")
+    print(f"🎬 分镜提示词: 100% 纯中文地道提示词 + 欢快真实热闹市井氛围 + 亲口说中文口型动作锁定")
     print(f"🔒 人物一致性: 发型/固定服装/负向词纯中文强锁定注入全部出镜分镜")
     return config, output_path
 
 def main():
-    parser = argparse.ArgumentParser(description="中华美食短视频全案生成脚手架 (V4 纯中文提示词+女主口播版)")
+    parser = argparse.ArgumentParser(description="中华美食短视频全案生成脚手架 (V5 欢快真实热闹市井版)")
     parser.add_argument("--food", type=str, required=True, help="美食名称，如: 武汉热干面、上海生煎、淄博烧烤、北京烤鸭、麻婆豆腐")
     parser.add_argument("--city", type=str, default="", help="归属城市，如: 武汉、上海、淄博、北京、成都")
     parser.add_argument("--character", type=str, default=None, help="指定女主姓名或风格标签，如: 沈昭、林初薇、赵子晴、姜黎")
+    parser.add_argument("--style", type=str, default="lively_realism", choices=["lively_realism", "cinematic", "warm_vlog"], help="短视频视觉风格基调 (默认: lively_realism 欢快真实感与热闹市井氛围)")
     parser.add_argument("--out", type=str, default=None, help="自定义输出 JSON 路径")
     args = parser.parse_args()
 
-    create_v2_project(args.food, city=args.city, character_query=args.character, output_path=args.out)
+    create_v2_project(args.food, city=args.city, character_query=args.character, output_path=args.out, style=args.style)
 
 if __name__ == "__main__":
     main()
