@@ -1,0 +1,323 @@
+{
+  "project_id": "zibo_shaokao_45s",
+  "title": "淄博淄博烧烤",
+  "food_title": "淄博烧烤",
+  "city": "淄博",
+  "style": "lively_realism",
+  "video_style": "欢快真实市井感",
+  "tone": "欢快热烈、真实有趣、有态度、充满食欲",
+  "character": {
+    "character_id": "zhao_ziqing_spicy",
+    "女主姓名": "赵子晴",
+    "风格定位": "川渝江湖元气小辣椒",
+    "定妆原图路径": "assets/character_master/girl_sichuan_spicy_1789284409933.jpg",
+    "身材与面貌特征": "20岁，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。",
+    "hair_face_anchor_cn": "20岁中国美女赵子晴，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬",
+    "wardrobe_anchor_cn": "身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。",
+    "speaking_style_cn": "直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏",
+    "negative_prompt_cn": "严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清",
+    "hair_face_anchor_en": "20-year-old Chinese beauty Zhao Ziqing, healthy glowing rosy skin, spirited clever eyes, charming dimples and tiny canine tooth when smiling, high messy topknot bun with airy flyaways",
+    "wardrobe_anchor_en": "wearing a fiery bright red cropped t-shirt, high-waisted distressed denim cutoff shorts, and red-and-white canvas sneakers",
+    "personality": "豪爽开朗、耿直泼辣、自来熟、市井气十足，坐在塑料矮凳上烫火锅手速飞快，江湖气满满。",
+    "voice_persona": {
+      "voice_name": "zh-CN-XiaoxiaoNeural",
+      "style": "cheerful",
+      "pitch": "+2Hz",
+      "rate": "+15%",
+      "tone_description": "干脆利索、节奏欢快如同炒豆子、充满川妹子热辣感染力的地道声线，语速飞快但字字清脆。"
+    }
+  },
+  "character_reference": "assets/character_master/girl_sichuan_spicy_1789284409933.jpg",
+  "food_profile": {
+    "canonical_name": "淄博烧烤",
+    "city": "淄博",
+    "city_en": "Zibo",
+    "food_en": "Zibo charcoal barbecue with flatbread and scallions",
+    "province": "山东",
+    "category": "市井烧烤",
+    "core_ingredients": [
+      "散发麦香的山东手工薄面饼",
+      "临淄嫩青白小葱",
+      "秘制咸鲜甜面酱",
+      "现切炭烤五花肉与牛肉串"
+    ],
+    "signature_process": [
+      "师傅先在大火炉烤至七八成熟",
+      "端上桌放在每桌专属双层红泥独立小炭炉上翻烤",
+      "肉串滋啦冒出金色油花"
+    ],
+    "signature_process_en": "pork belly and beef skewers sizzling intensely over a personal double-tiered red-clay charcoal brazier, fat rendering and dripping onto glowing embers with crackling micro-sparks",
+    "signature_eating_method": [
+      "左手拿薄面饼对折沾上甜面酱，夹上一整根嫩小葱，包裹刚离火的滚烫肉串，右手利落反手反抽铁签，整口吞嚼"
+    ],
+    "signature_eating_method_en": "folding a warm thin flatbread brushed with sweet bean sauce, wrapping around a crisp green scallion stalk and sizzling meat skewers, then deftly pulling out the metal skewers in one slick backward pull",
+    "visual_highlights": [
+      "红泥独立炭炉红炭火星微爆",
+      "面饼裹肉利落反手抽铁签的爽快瞬间",
+      "小葱青翠与焦黄五花肉的色彩反差"
+    ],
+    "texture": [
+      "面饼麦香韧劲",
+      "五花肉焦香外脆内爆油",
+      "生小葱清甜脆嫩解腻"
+    ],
+    "flavor": [
+      "炭火焦香",
+      "酱香甜咸",
+      "葱香微辛带甘"
+    ],
+    "cultural_context": "山东齐鲁大地的豪爽烟火气，围炉而坐的真诚与纯粹。",
+    "common_misconceptions": [
+      "直接撸串不卷饼",
+      "用大葱而不是细嫩小葱",
+      "不放甜面酱"
+    ],
+    "must_not_show": [
+      "电烤箱",
+      "普通冷冻速冻肉串",
+      "没有独立小烤炉"
+    ]
+  },
+  "creative_angle": {
+    "id": "反差感与好奇",
+    "desc": "外表看着低调市井甚至粗犷，入口却完全超乎预期，极具味觉反差与风趣幽默感。"
+  },
+  "hooks": [
+    "在淄博直接撸串？本地人看了都摇头！",
+    "桌上没独立小炭炉，劝你千万别坐下！",
+    "面饼卷肉反手抽签，这才是地道排面！",
+    "别眨眼！这一反手抽铁签有多解压？",
+    "大口卷饼大口肉，谁还管什么卡路里！"
+  ],
+  "selected_hook": "在淄博直接撸串？本地人看了都摇头！",
+  "dialogue": {
+    "speaker": "赵子晴",
+    "style": "第一人称出镜面对镜头亲口说中文大白话 (真实有趣有态度)",
+    "total_chars": 148,
+    "segments": {
+      "shot1": "在淄博直接撸串？本地人看了都摇头！",
+      "shot2": "带你们来老排档，每桌标配小红泥炭炉，这排面太地道了！",
+      "shot3": "五花肉在炭火上滋啦冒油花，小火星乱窜，这香气谁顶得住！",
+      "shot4": "小饼抹上面酱，压上嫩葱反手利落抽签，焦脆肉块全留下！",
+      "shot5": "辛甜脆葱瞬间化解油腻，越嚼越香，这搭配简直是天才发明！",
+      "shot6": "大口吃肉才是生活的解药，淄博这股热闹烟火，真绝了！"
+    }
+  },
+  "narration": {
+    "total_chars": 148,
+    "segments": {
+      "shot1": "在淄博直接撸串？本地人看了都摇头！",
+      "shot2": "带你们来老排档，每桌标配小红泥炭炉，这排面太地道了！",
+      "shot3": "五花肉在炭火上滋啦冒油花，小火星乱窜，这香气谁顶得住！",
+      "shot4": "小饼抹上面酱，压上嫩葱反手利落抽签，焦脆肉块全留下！",
+      "shot5": "辛甜脆葱瞬间化解油腻，越嚼越香，这搭配简直是天才发明！",
+      "shot6": "大口吃肉才是生活的解药，淄博这股热闹烟火，真绝了！"
+    }
+  },
+  "storyboard": {
+    "total_shots": 6,
+    "target_duration": 45.0,
+    "aspect_ratio": "9:16",
+    "style": "lively_realism",
+    "prompt_language": "100% 纯中文六段式提示词 (严禁英文机位词，主打欢快真实热闹市井 + 有趣有态度)",
+    "dialogue_language": "100% 地道中文大白话 (出镜女主亲口说台词，真实有趣有态度，严禁装腔AI词)",
+    "shots": [
+      {
+        "id": 1,
+        "start": 0.0,
+        "end": 4.0,
+        "duration": 4.0,
+        "function": "hook",
+        "title": "动态黄金抓人钩子 (女主直视镜头亲口说台词)",
+        "focus": "character+food",
+        "reference_strategy": "character_reference",
+        "initial_image": "assets/character_master/girl_sichuan_spicy_1789284409933.jpg",
+        "action": "女主赵子晴手持或托着刚出炉冒热气的淄博烧烤直视镜头，眼神灵动自信带点俏皮，亲口说出抓人台词，嘴唇动作自然清晰",
+        "dialogue_cn": "在淄博直接撸串？本地人看了都摇头！",
+        "dialogue": "在淄博直接撸串？本地人看了都摇头！",
+        "narration": "在淄博直接撸串？本地人看了都摇头！",
+        "prompt": "中近景平滑向前轻快微推镜头。画面主体人物五官面貌、发型与服装严格100%与角色定妆参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主手持或轻托着刚出锅冒着浓白热气的淄博烧烤面向镜头，眼神灵动俏皮带点调侃。直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，亲口说出抓人台词。刚出锅的美食热气腾腾升腾，市井大排档热闹欢快氛围，周围食客笑语喧腾，高食欲明亮暖光，真实细腻生活质感，浅景深虚化背景。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech.",
+        "prompt_cn": "中近景平滑向前轻快微推镜头。画面主体人物五官面貌、发型与服装严格100%与角色定妆参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主手持或轻托着刚出锅冒着浓白热气的淄博烧烤面向镜头，眼神灵动俏皮带点调侃。直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，亲口说出抓人台词。刚出锅的美食热气腾腾升腾，市井大排档热闹欢快氛围，周围食客笑语喧腾，高食欲明亮暖光，真实细腻生活质感，浅景深虚化背景。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech."
+      },
+      {
+        "id": 2,
+        "start": 4.0,
+        "end": 10.0,
+        "duration": 6.0,
+        "function": "context",
+        "title": "城市环境与市井烟火交代 (女主面对镜头介绍)",
+        "focus": "character+scene",
+        "reference_strategy": "previous_frame",
+        "action": "女主赵子晴坐在淄博市井餐馆桌前，神态从容自信，面对镜头自然口播介绍这家店",
+        "dialogue_cn": "带你们来老排档，每桌标配小红泥炭炉，这排面太地道了！",
+        "dialogue": "带你们来老排档，每桌标配小红泥炭炉，这排面太地道了！",
+        "narration": "带你们来老排档，每桌标配小红泥炭炉，这排面太地道了！",
+        "prompt": "明快中景，平滑水平横摇慢移。画面主体人物容貌、发型与服装严格100%与参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主神态自然端坐在淄博市井地道餐馆的餐桌前，笑容亲切明朗，眼神灵动俏皮，直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，风趣欢快向观众介绍这家地道馆子与吃法讲究。背景中周围食客围炉欢聚、举杯畅聊、笑语欢声，气氛热烈热闹，后厨灶台翻腾升腾起层层白色热气蒸汽，充满接地气的市井人间烟火与生机勃勃的真实生活质感。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech.",
+        "prompt_cn": "明快中景，平滑水平横摇慢移。画面主体人物容貌、发型与服装严格100%与参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主神态自然端坐在淄博市井地道餐馆的餐桌前，笑容亲切明朗，眼神灵动俏皮，直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，风趣欢快向观众介绍这家地道馆子与吃法讲究。背景中周围食客围炉欢聚、举杯畅聊、笑语欢声，气氛热烈热闹，后厨灶台翻腾升腾起层层白色热气蒸汽，充满接地气的市井人间烟火与生机勃勃的真实生活质感。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech."
+      },
+      {
+        "id": 3,
+        "start": 10.0,
+        "end": 18.0,
+        "duration": 8.0,
+        "function": "signature_process",
+        "title": "最具辨识度的制作高潮 (微距制作全景)",
+        "focus": "food_process",
+        "reference_strategy": "food_reference",
+        "action": "后厨操作台特写：师傅先在大火炉烤至七八成熟，端上桌放在每桌专属双层红泥独立小炭炉上翻烤，肉串滋啦冒出金色油花，热气升腾，食材与酱汁在热力中剧烈沸腾",
+        "dialogue_cn": "五花肉在炭火上滋啦冒油花，小火星乱窜，这香气谁顶得住！",
+        "dialogue": "五花肉在炭火上滋啦冒油花，小火星乱窜，这香气谁顶得住！",
+        "narration": "五花肉在炭火上滋啦冒油花，小火星乱窜，这香气谁顶得住！",
+        "prompt": "生动微距特写镜头，微向下俯拍。聚焦淄博淄博烧烤最具代表性的地道制作高潮：师傅先在大火炉烤至七八成熟，端上桌放在每桌专属双层红泥独立小炭炉上翻烤，肉串滋啦冒出金色油花。锅中浓白热气与香气氤氲升腾，热油滋啦作响，食材与酱汁在猛火热力中剧烈翻滚，油脂在明亮暖光下折射出诱人光泽，热烈欢快的烹饪动态。逼真的物理烹饪动态，热烈欢快的现场动态，极致微距食欲细节，生动写实质感。负向约束：严禁人物杂乱大脸，严禁卡通动漫，严禁CG塑料假质感，严禁画面模糊低清。",
+        "prompt_cn": "生动微距特写镜头，微向下俯拍。聚焦淄博淄博烧烤最具代表性的地道制作高潮：师傅先在大火炉烤至七八成熟，端上桌放在每桌专属双层红泥独立小炭炉上翻烤，肉串滋啦冒出金色油花。锅中浓白热气与香气氤氲升腾，热油滋啦作响，食材与酱汁在猛火热力中剧烈翻滚，油脂在明亮暖光下折射出诱人光泽，热烈欢快的烹饪动态。逼真的物理烹饪动态，热烈欢快的现场动态，极致微距食欲细节，生动写实质感。负向约束：严禁人物杂乱大脸，严禁卡通动漫，严禁CG塑料假质感，严禁画面模糊低清。"
+      },
+      {
+        "id": 4,
+        "start": 18.0,
+        "end": 27.0,
+        "duration": 9.0,
+        "function": "food_detail",
+        "title": "特色吃法细节与地道秘密 (手部与食物细节)",
+        "focus": "food_detail",
+        "reference_strategy": "previous_frame",
+        "action": "特写镜头：双手熟练操作正统吃法细节，热气升腾，展现食物诱人层次",
+        "dialogue_cn": "小饼抹上面酱，压上嫩葱反手利落抽签，焦脆肉块全留下！",
+        "dialogue": "小饼抹上面酱，压上嫩葱反手利落抽签，焦脆肉块全留下！",
+        "narration": "小饼抹上面酱，压上嫩葱反手利落抽签，焦脆肉块全留下！",
+        "prompt": "微距动态跟随特写镜头。聚焦淄博烧烤的地道吃法细节与诱人质感：左手拿薄面饼对折沾上甜面酱，夹上一整根嫩小葱，包裹刚离火的滚烫肉串，右手利落反手反抽铁签，整口吞嚼。食材表面挂满浓郁酱汁，油润金黄，热气持续缓缓升腾，层次分明，令人垂涎欲滴。超写实微距质感，轻快运镜，市井暖色明亮光感，真实生活细节。负向约束：严禁畸变手指，严禁多余手指或肢体，严禁餐具扭曲变形，严禁卡通动漫，严禁模糊低清。",
+        "prompt_cn": "微距动态跟随特写镜头。聚焦淄博烧烤的地道吃法细节与诱人质感：左手拿薄面饼对折沾上甜面酱，夹上一整根嫩小葱，包裹刚离火的滚烫肉串，右手利落反手反抽铁签，整口吞嚼。食材表面挂满浓郁酱汁，油润金黄，热气持续缓缓升腾，层次分明，令人垂涎欲滴。超写实微距质感，轻快运镜，市井暖色明亮光感，真实生活细节。负向约束：严禁畸变手指，严禁多余手指或肢体，严禁餐具扭曲变形，严禁卡通动漫，严禁模糊低清。"
+      },
+      {
+        "id": 5,
+        "start": 27.0,
+        "end": 37.0,
+        "duration": 10.0,
+        "function": "taste",
+        "title": "女主真实品尝与咀嚼后面对镜头点评 (微表情反差+对镜头说话)",
+        "focus": "character+taste",
+        "reference_strategy": "reanchor_character",
+        "action": "女主赵子晴将食物送入口中自然咀嚼品尝，微顿半秒露出惊喜神情，随即直视镜头亲口说出真实口感点评",
+        "dialogue_cn": "辛甜脆葱瞬间化解油腻，越嚼越香，这搭配简直是天才发明！",
+        "dialogue": "辛甜脆葱瞬间化解油腻，越嚼越香，这搭配简直是天才发明！",
+        "narration": "辛甜脆葱瞬间化解油腻，越嚼越香，这搭配简直是天才发明！",
+        "prompt": "中近景人像肖像镜头。画面主体人物容貌、发型与服装严格100%与参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主双手拿着卷好或手持的淄博烧烤送入口中大口咬下一角，自然真实咀嚼品尝，下颌与面颊肌肉自然律动。在味道爆发的瞬间微顿半秒，眼神瞬间放大，流露出被极致美味惊艳到的真实喜悦与赞许点头。随后她直接抬眸直视摄像机镜头，神态明媚亲和、观点鲜明风趣，直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，真实分享第一口口感点评，神情真诚欢快、态度笃定大方。柔和明亮人像光，真实皮肤纹理与生动欢快微表情，热闹欢快背景虚化。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech.",
+        "prompt_cn": "中近景人像肖像镜头。画面主体人物容貌、发型与服装严格100%与参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主双手拿着卷好或手持的淄博烧烤送入口中大口咬下一角，自然真实咀嚼品尝，下颌与面颊肌肉自然律动。在味道爆发的瞬间微顿半秒，眼神瞬间放大，流露出被极致美味惊艳到的真实喜悦与赞许点头。随后她直接抬眸直视摄像机镜头，神态明媚亲和、观点鲜明风趣，直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，真实分享第一口口感点评，神情真诚欢快、态度笃定大方。柔和明亮人像光，真实皮肤纹理与生动欢快微表情，热闹欢快背景虚化。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech."
+      },
+      {
+        "id": 6,
+        "start": 37.0,
+        "end": 45.0,
+        "duration": 8.0,
+        "function": "verdict",
+        "title": "城市记忆从容收尾 (直视镜头亲口说金句台词)",
+        "focus": "character+verdict",
+        "reference_strategy": "previous_frame",
+        "action": "女主赵子晴咽下美食，坦荡从容直视镜头，亲口说出城市记忆金句台词，自信微笑自然收尾",
+        "dialogue_cn": "大口吃肉才是生活的解药，淄博这股热闹烟火，真绝了！",
+        "dialogue": "大口吃肉才是生活的解药，淄博这股热闹烟火，真绝了！",
+        "narration": "大口吃肉才是生活的解药，淄博这股热闹烟火，真绝了！",
+        "prompt": "中近景固定机位。画面主体人物容貌、发型与服装严格100%与参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。品尝咽下美食后，女主坦荡从容直视摄像机镜头，眉眼弯弯，面带灿烂亲切的自信微笑，直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，带着鲜明个性态度亲口说出记忆金句台词，语毕欢快明朗轻微点头致意。周围市井排档人声鼎沸、烟火气十足，明朗温馨暖调光影，生活真实感拉满。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech.",
+        "prompt_cn": "中近景固定机位。画面主体人物容貌、发型与服装严格100%与参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。品尝咽下美食后，女主坦荡从容直视摄像机镜头，眉眼弯弯，面带灿烂亲切的自信微笑，直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，带着鲜明个性态度亲口说出记忆金句台词，语毕欢快明朗轻微点头致意。周围市井排档人声鼎沸、烟火气十足，明朗温馨暖调光影，生活真实感拉满。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 4.0,
+      "duration": 4.0,
+      "function": "hook",
+      "title": "动态黄金抓人钩子 (女主直视镜头亲口说台词)",
+      "focus": "character+food",
+      "reference_strategy": "character_reference",
+      "initial_image": "assets/character_master/girl_sichuan_spicy_1789284409933.jpg",
+      "action": "女主赵子晴手持或托着刚出炉冒热气的淄博烧烤直视镜头，眼神灵动自信带点俏皮，亲口说出抓人台词，嘴唇动作自然清晰",
+      "dialogue_cn": "在淄博直接撸串？本地人看了都摇头！",
+      "dialogue": "在淄博直接撸串？本地人看了都摇头！",
+      "narration": "在淄博直接撸串？本地人看了都摇头！",
+      "prompt": "中近景平滑向前轻快微推镜头。画面主体人物五官面貌、发型与服装严格100%与角色定妆参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主手持或轻托着刚出锅冒着浓白热气的淄博烧烤面向镜头，眼神灵动俏皮带点调侃。直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，亲口说出抓人台词。刚出锅的美食热气腾腾升腾，市井大排档热闹欢快氛围，周围食客笑语喧腾，高食欲明亮暖光，真实细腻生活质感，浅景深虚化背景。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech.",
+      "prompt_cn": "中近景平滑向前轻快微推镜头。画面主体人物五官面貌、发型与服装严格100%与角色定妆参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主手持或轻托着刚出锅冒着浓白热气的淄博烧烤面向镜头，眼神灵动俏皮带点调侃。直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，亲口说出抓人台词。刚出锅的美食热气腾腾升腾，市井大排档热闹欢快氛围，周围食客笑语喧腾，高食欲明亮暖光，真实细腻生活质感，浅景深虚化背景。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech."
+    },
+    {
+      "id": 2,
+      "start": 4.0,
+      "end": 10.0,
+      "duration": 6.0,
+      "function": "context",
+      "title": "城市环境与市井烟火交代 (女主面对镜头介绍)",
+      "focus": "character+scene",
+      "reference_strategy": "previous_frame",
+      "action": "女主赵子晴坐在淄博市井餐馆桌前，神态从容自信，面对镜头自然口播介绍这家店",
+      "dialogue_cn": "带你们来老排档，每桌标配小红泥炭炉，这排面太地道了！",
+      "dialogue": "带你们来老排档，每桌标配小红泥炭炉，这排面太地道了！",
+      "narration": "带你们来老排档，每桌标配小红泥炭炉，这排面太地道了！",
+      "prompt": "明快中景，平滑水平横摇慢移。画面主体人物容貌、发型与服装严格100%与参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主神态自然端坐在淄博市井地道餐馆的餐桌前，笑容亲切明朗，眼神灵动俏皮，直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，风趣欢快向观众介绍这家地道馆子与吃法讲究。背景中周围食客围炉欢聚、举杯畅聊、笑语欢声，气氛热烈热闹，后厨灶台翻腾升腾起层层白色热气蒸汽，充满接地气的市井人间烟火与生机勃勃的真实生活质感。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech.",
+      "prompt_cn": "明快中景，平滑水平横摇慢移。画面主体人物容貌、发型与服装严格100%与参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主神态自然端坐在淄博市井地道餐馆的餐桌前，笑容亲切明朗，眼神灵动俏皮，直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，风趣欢快向观众介绍这家地道馆子与吃法讲究。背景中周围食客围炉欢聚、举杯畅聊、笑语欢声，气氛热烈热闹，后厨灶台翻腾升腾起层层白色热气蒸汽，充满接地气的市井人间烟火与生机勃勃的真实生活质感。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech."
+    },
+    {
+      "id": 3,
+      "start": 10.0,
+      "end": 18.0,
+      "duration": 8.0,
+      "function": "signature_process",
+      "title": "最具辨识度的制作高潮 (微距制作全景)",
+      "focus": "food_process",
+      "reference_strategy": "food_reference",
+      "action": "后厨操作台特写：师傅先在大火炉烤至七八成熟，端上桌放在每桌专属双层红泥独立小炭炉上翻烤，肉串滋啦冒出金色油花，热气升腾，食材与酱汁在热力中剧烈沸腾",
+      "dialogue_cn": "五花肉在炭火上滋啦冒油花，小火星乱窜，这香气谁顶得住！",
+      "dialogue": "五花肉在炭火上滋啦冒油花，小火星乱窜，这香气谁顶得住！",
+      "narration": "五花肉在炭火上滋啦冒油花，小火星乱窜，这香气谁顶得住！",
+      "prompt": "生动微距特写镜头，微向下俯拍。聚焦淄博淄博烧烤最具代表性的地道制作高潮：师傅先在大火炉烤至七八成熟，端上桌放在每桌专属双层红泥独立小炭炉上翻烤，肉串滋啦冒出金色油花。锅中浓白热气与香气氤氲升腾，热油滋啦作响，食材与酱汁在猛火热力中剧烈翻滚，油脂在明亮暖光下折射出诱人光泽，热烈欢快的烹饪动态。逼真的物理烹饪动态，热烈欢快的现场动态，极致微距食欲细节，生动写实质感。负向约束：严禁人物杂乱大脸，严禁卡通动漫，严禁CG塑料假质感，严禁画面模糊低清。",
+      "prompt_cn": "生动微距特写镜头，微向下俯拍。聚焦淄博淄博烧烤最具代表性的地道制作高潮：师傅先在大火炉烤至七八成熟，端上桌放在每桌专属双层红泥独立小炭炉上翻烤，肉串滋啦冒出金色油花。锅中浓白热气与香气氤氲升腾，热油滋啦作响，食材与酱汁在猛火热力中剧烈翻滚，油脂在明亮暖光下折射出诱人光泽，热烈欢快的烹饪动态。逼真的物理烹饪动态，热烈欢快的现场动态，极致微距食欲细节，生动写实质感。负向约束：严禁人物杂乱大脸，严禁卡通动漫，严禁CG塑料假质感，严禁画面模糊低清。"
+    },
+    {
+      "id": 4,
+      "start": 18.0,
+      "end": 27.0,
+      "duration": 9.0,
+      "function": "food_detail",
+      "title": "特色吃法细节与地道秘密 (手部与食物细节)",
+      "focus": "food_detail",
+      "reference_strategy": "previous_frame",
+      "action": "特写镜头：双手熟练操作正统吃法细节，热气升腾，展现食物诱人层次",
+      "dialogue_cn": "小饼抹上面酱，压上嫩葱反手利落抽签，焦脆肉块全留下！",
+      "dialogue": "小饼抹上面酱，压上嫩葱反手利落抽签，焦脆肉块全留下！",
+      "narration": "小饼抹上面酱，压上嫩葱反手利落抽签，焦脆肉块全留下！",
+      "prompt": "微距动态跟随特写镜头。聚焦淄博烧烤的地道吃法细节与诱人质感：左手拿薄面饼对折沾上甜面酱，夹上一整根嫩小葱，包裹刚离火的滚烫肉串，右手利落反手反抽铁签，整口吞嚼。食材表面挂满浓郁酱汁，油润金黄，热气持续缓缓升腾，层次分明，令人垂涎欲滴。超写实微距质感，轻快运镜，市井暖色明亮光感，真实生活细节。负向约束：严禁畸变手指，严禁多余手指或肢体，严禁餐具扭曲变形，严禁卡通动漫，严禁模糊低清。",
+      "prompt_cn": "微距动态跟随特写镜头。聚焦淄博烧烤的地道吃法细节与诱人质感：左手拿薄面饼对折沾上甜面酱，夹上一整根嫩小葱，包裹刚离火的滚烫肉串，右手利落反手反抽铁签，整口吞嚼。食材表面挂满浓郁酱汁，油润金黄，热气持续缓缓升腾，层次分明，令人垂涎欲滴。超写实微距质感，轻快运镜，市井暖色明亮光感，真实生活细节。负向约束：严禁畸变手指，严禁多余手指或肢体，严禁餐具扭曲变形，严禁卡通动漫，严禁模糊低清。"
+    },
+    {
+      "id": 5,
+      "start": 27.0,
+      "end": 37.0,
+      "duration": 10.0,
+      "function": "taste",
+      "title": "女主真实品尝与咀嚼后面对镜头点评 (微表情反差+对镜头说话)",
+      "focus": "character+taste",
+      "reference_strategy": "reanchor_character",
+      "action": "女主赵子晴将食物送入口中自然咀嚼品尝，微顿半秒露出惊喜神情，随即直视镜头亲口说出真实口感点评",
+      "dialogue_cn": "辛甜脆葱瞬间化解油腻，越嚼越香，这搭配简直是天才发明！",
+      "dialogue": "辛甜脆葱瞬间化解油腻，越嚼越香，这搭配简直是天才发明！",
+      "narration": "辛甜脆葱瞬间化解油腻，越嚼越香，这搭配简直是天才发明！",
+      "prompt": "中近景人像肖像镜头。画面主体人物容貌、发型与服装严格100%与参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主双手拿着卷好或手持的淄博烧烤送入口中大口咬下一角，自然真实咀嚼品尝，下颌与面颊肌肉自然律动。在味道爆发的瞬间微顿半秒，眼神瞬间放大，流露出被极致美味惊艳到的真实喜悦与赞许点头。随后她直接抬眸直视摄像机镜头，神态明媚亲和、观点鲜明风趣，直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，真实分享第一口口感点评，神情真诚欢快、态度笃定大方。柔和明亮人像光，真实皮肤纹理与生动欢快微表情，热闹欢快背景虚化。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech.",
+      "prompt_cn": "中近景人像肖像镜头。画面主体人物容貌、发型与服装严格100%与参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。女主双手拿着卷好或手持的淄博烧烤送入口中大口咬下一角，自然真实咀嚼品尝，下颌与面颊肌肉自然律动。在味道爆发的瞬间微顿半秒，眼神瞬间放大，流露出被极致美味惊艳到的真实喜悦与赞许点头。随后她直接抬眸直视摄像机镜头，神态明媚亲和、观点鲜明风趣，直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，真实分享第一口口感点评，神情真诚欢快、态度笃定大方。柔和明亮人像光，真实皮肤纹理与生动欢快微表情，热闹欢快背景虚化。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech."
+    },
+    {
+      "id": 6,
+      "start": 37.0,
+      "end": 45.0,
+      "duration": 8.0,
+      "function": "verdict",
+      "title": "城市记忆从容收尾 (直视镜头亲口说金句台词)",
+      "focus": "character+verdict",
+      "reference_strategy": "previous_frame",
+      "action": "女主赵子晴咽下美食，坦荡从容直视镜头，亲口说出城市记忆金句台词，自信微笑自然收尾",
+      "dialogue_cn": "大口吃肉才是生活的解药，淄博这股热闹烟火，真绝了！",
+      "dialogue": "大口吃肉才是生活的解药，淄博这股热闹烟火，真绝了！",
+      "narration": "大口吃肉才是生活的解药，淄博这股热闹烟火，真绝了！",
+      "prompt": "中近景固定机位。画面主体人物容貌、发型与服装严格100%与参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。品尝咽下美食后，女主坦荡从容直视摄像机镜头，眉眼弯弯，面带灿烂亲切的自信微笑，直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，带着鲜明个性态度亲口说出记忆金句台词，语毕欢快明朗轻微点头致意。周围市井排档人声鼎沸、烟火气十足，明朗温馨暖调光影，生活真实感拉满。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech.",
+      "prompt_cn": "中近景固定机位。画面主体人物容貌、发型与服装严格100%与参考图完全一致：20岁年轻中国女子，白里透红的健康透亮皮肤，灵动狡黠的大眼睛，笑起来带迷人梨涡与虎牙，随性高扎丸子头碎发飞扬，身穿火红短T恤配高腰破洞牛仔超短裤与红白帆布鞋，紧实笔直大长腿，活力爆棚。品尝咽下美食后，女主坦荡从容直视摄像机镜头，眉眼弯弯，面带灿烂亲切的自信微笑，直接抬眸直视摄像机镜头，眼神自信灵动，嘴唇自然饱满开合，清晰说出地道中文台词，口型动作生动真实，面部微表情随说话起伏，带着鲜明个性态度亲口说出记忆金句台词，语毕欢快明朗轻微点头致意。周围市井排档人声鼎沸、烟火气十足，明朗温馨暖调光影，生活真实感拉满。负向约束：严禁更换服装，严禁改变发型，严禁散发，严禁非指定衣物，严禁洋人面孔，严禁畸变手指，严禁多余手指，严禁闭嘴说话，严禁假唱木偶嘴，严禁卡通动漫，严禁模糊低清。\n\nCorrect Mandarin lexical tones, tone changes, sentence rhythm, pauses, and emphasis. Her speech must sound natively Chinese, not like a foreigner speaking Chinese. Do not translate or alter the Chinese dialogue. No English speech."
+    }
+  ]
+}
